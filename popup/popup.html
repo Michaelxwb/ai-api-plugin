@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI API 插件设置</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --panel-soft: #ffffff;
+        --text: #0f172a;
+        --muted: #9aa3b2;
+        --border: #e2e8f0;
+        --accent: #38bdf8;
+        --accent-strong: #0ea5e9;
+        --accent-soft: rgba(14, 165, 233, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        padding: 0;
+        width: 320px;
+        color: var(--text);
+        background: var(--bg);
+      }
+      h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        letter-spacing: 0.4px;
+      }
+      .subtitle {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .panel {
+        background: linear-gradient(180deg, var(--panel) 0%, var(--panel-soft) 100%);
+        border: 0;
+        border-radius: 0;
+        padding: 14px;
+        box-shadow: none;
+        min-height: 100%;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .label-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .label-title {
+        color: #4b5563;
+        font-weight: 600;
+      }
+      .label-hint {
+        color: #c0c6d0;
+        font-weight: 400;
+      }
+      input {
+        width: 100%;
+        padding: 7px 10px;
+        margin-top: 4px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 12px;
+        color: var(--text);
+        background: #ffffff;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      input::placeholder {
+        color: #c7ced8;
+      }
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-soft);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        flex: 1;
+        padding: 7px 8px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: transform 0.08s ease, filter 0.12s ease, background 0.12s ease;
+      }
+      button.primary {
+        background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 100%);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #f1f5f9;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      button:hover {
+        filter: brightness(1.05);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--text);
+        background: #f8fafc;
+        padding: 9px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 10px 0 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h3>AI API 插件设置</h3>
+      <p class="subtitle">用于连接评估平台的 WebSocket 服务。</p>
+
+      <label for="endpoint" class="label-row">
+        <span class="label-title">WebSocket 服务地址</span>
+      </label>
+      <input id="endpoint" type="text" placeholder="ws://localhost:8080/ws" />
+
+      <label for="token" class="label-row">
+        <span class="label-title">认证令牌</span>
+      </label>
+      <input id="token" type="text" placeholder="可选：未启用鉴权可留空" />
+
+      <label for="heartbeat" class="label-row">
+        <span class="label-title">心跳间隔（毫秒）</span>
+      </label>
+      <input id="heartbeat" type="number" min="1000" placeholder="建议 15000 - 60000 之间" />
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button id="save" class="primary">保存配置</button>
+        <button id="connect" class="secondary">连接</button>
+      </div>
+      <div class="row">
+        <button id="disconnect" class="secondary">断开</button>
+        <button id="refresh" class="secondary">刷新状态</button>
+      </div>
+
+      <div class="status" id="status">
+        <div>连接状态：<span id="statusText" class="muted">未知</span></div>
+        <div>最近错误：<span id="errorText" class="muted">无</span></div>
+        <div>活动页面：<span id="urlText" class="muted">-</span></div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
